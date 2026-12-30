@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Clock</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 10px 14px;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222222;
+  }
+
+  .clock-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .clock-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .city {
+    flex: 1 0 auto;
+    min-width: 90px;
+  }
+
+  .city-name {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    color: #888888;
+    margin-bottom: 5px;
+  }
+
+  .city-time {
+    font-size: 23px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 500px) {
+    .clock-container {
+      justify-content: flex-start;
+      gap: 28px;
+    }
+
+    .city {
+      min-width: 82px;
+    }
+
+    .city-time {
+      font-size: 21px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="clock-container">
+
+  <div class="city">
+    <div class="city-name">SEOUL</div>
+    <div class="city-time" id="seoul">--:--</div>
+  </div>
+
+  <div class="city">
+    <div class="city-name">SINGAPORE</div>
+    <div class="city-time" id="singapore">--:--</div>
+  </div>
+
+  <div class="city">
+    <div class="city-name">NEW YORK</div>
+    <div class="city-time" id="newyork">--:--</div>
+  </div>
+
+  <div class="city">
+    <div class="city-name">HONG KONG</div>
+    <div class="city-time" id="hongkong">--:--</div>
+  </div>
+
+  <div class="city">
+    <div class="city-name">SHANGHAI</div>
+    <div class="city-time" id="shanghai">--:--</div>
+  </div>
+
+</div>
+
+<script>
+  const cities = {
+    seoul: "Asia/Seoul",
+    singapore: "Asia/Singapore",
+    newyork: "America/New_York",
+    hongkong: "Asia/Hong_Kong",
+    shanghai: "Asia/Shanghai"
+  };
+
+  const formatters = {};
+
+  for (const [city, timezone] of Object.entries(cities)) {
+    formatters[city] = new Intl.DateTimeFormat("en-GB", {
+      timeZone: timezone,
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    });
+  }
+
+  function updateClocks() {
+    const now = new Date();
+
+    for (const city of Object.keys(cities)) {
+      document.getElementById(city).textContent =
+        formatters[city].format(now);
+    }
+  }
+
+  updateClocks();
+  setInterval(updateClocks, 1000);
+</script>
+
+</body>
+</html>
